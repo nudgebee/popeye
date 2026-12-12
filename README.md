@@ -189,7 +189,8 @@ your local kube config directory into the container with `-v` :
 
 ```shell
   docker run --rm -it \
-    -v $HOME/.kube:/root/.kube \
+    -u "$(id -u):0" \
+    -v $HOME/.kube:/home/nonroot/.kube \
     ghcr.io/nudgebee/popeye --context foo -n bar
 ```
 
@@ -201,7 +202,8 @@ NOTE: You can override the default output directory location by setting `POPEYE_
 
 ```shell
   docker run --rm -it \
-    -v $HOME/.kube:/root/.kube \
+    -u "$(id -u):0" \
+    -v $HOME/.kube:/home/nonroot/.kube \
     -e POPEYE_REPORT_DIR=/tmp/popeye \
     -v /tmp:/tmp \
     ghcr.io/nudgebee/popeye --context foo -n bar --save --output-file my_report.txt
